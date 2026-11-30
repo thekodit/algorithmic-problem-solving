@@ -1,88 +1,92 @@
+
 #include <iostream>
-using namespace std; 
+using namespace std;
 
 int main() {
-    int n, m, k, value;
-    cin >> n >> m >> k;
+    int arraySize, queryCount, target, currentValue;
+    cin >> arraySize >> queryCount >> target;
 
-    int first;
+    int firstValue;
     cout << "? " << 1 << endl;
     cout.flush();
-    cin >> first;
+    cin >> firstValue;
 
-    int l = 1, r = n, mid, mm;
-    while(l <= r) {
-        mid = (l+r) / 2;
-        cout << "? " << mid+1 << endl;
+    int pivotLeft = 0, pivotRight = arraySize - 1;
+    int pivotMiddle, pivotMiddleValue;
+
+    while (pivotLeft <= pivotRight) {
+        pivotMiddle = (pivotLeft + pivotRight) / 2;
+
+        cout << "? " << pivotMiddle + 1 << endl;
         cout.flush();
-        cin >> mm;
+        cin >> pivotMiddleValue;
 
-        if(mm >= first) {
-            l = mid+1;
+        if (pivotMiddleValue >= firstValue) {
+            pivotLeft = pivotMiddle + 1;
         } else {
-            r = mid-1;
+            pivotRight = pivotMiddle - 1;
         }
     }
 
-    int ll, rr;
-    if(l < n) {
-        cout << "? " << l+1 << endl;
+    int minValue, maxValue;
+
+    if (pivotLeft < arraySize) {
+        cout << "? " << pivotLeft + 1 << endl;
         cout.flush();
-        cin >> ll;
-        cout << "? " << r+1 << endl;
+        cin >> minValue;
+
+        cout << "? " << pivotRight + 1 << endl;
         cout.flush();
-        cin >> rr;
+        cin >> maxValue;
     }
 
-
-    for(int p = 0; p < m; p++) {
-        if(p != 0) {
-            cin >> k;
+    for (int queryIndex = 0; queryIndex < queryCount; queryIndex++) {
+        if (queryIndex != 0) {
+            cin >> target;
         }
 
-        bool flag = false;
-        
-        int left = 0, right = n, middle;
-        if (l < n) {
-            if(k == ll) {
-                cout << "! "<< l+1 <<endl;
-                continue;
-            }
-            if(k == rr) {
-                cout << "! "<< r+1 <<endl;
+        bool found = false;
+
+        int searchLeft = 1, searchRight = arraySize;
+        int searchMiddle;
+
+        if (pivotLeft < arraySize) {
+            if (target == minValue) {
+                cout << "! " << pivotLeft + 1 << endl;
                 continue;
             }
 
-            if(first <= k && k < rr) {
-                right = r;
+            if (target == maxValue) {
+                cout << "! " << pivotRight + 1 << endl;
+                continue;
+            }
+
+            if (firstValue <= target && target < maxValue) {
+                searchRight = pivotRight;
             } else {
-                left = l + 1;
+                searchLeft = pivotLeft + 1;
             }
         }
 
-        while(left <= right) {
-            middle = ((left + right) / 2);
-            if(middle == 0) {
-                break;
-            }
+        while (searchLeft <= searchRight) {
+            searchMiddle = (searchLeft + searchRight) / 2;
 
-            cout << "? " << middle << endl;
-            cout.flush();
-            cin >> value;
+            cout << "? " << searchMiddle << endl;
+            cin >> currentValue;
 
-            if(k == value) {
-                cout << "! " << middle << endl;
-                flag = true;
+            if (target == currentValue) {
+                cout << "! " << searchMiddle << endl;
+                found = true;
                 break;
-            } else if(k < value) {
-                right = middle - 1;
-            } else if(k > value) {
-                left = middle + 1;
+            } else if (target < currentValue) {
+                searchRight = searchMiddle - 1;
+            } else if (target > currentValue) {
+                searchLeft = searchMiddle + 1;
             }
         }
 
-        if(flag == false) {
+        if (found == false) {
             cout << "! " << -1 << endl;
         }
-    }  
+    }
 }
