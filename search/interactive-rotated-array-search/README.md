@@ -229,6 +229,10 @@ Each subsequent search requires at most 20 element requests and one final answer
 
 The entire array is never stored in memory. Only a constant number of indices, boundary values, and temporary variables are maintained.
 
+## Implementation
+
+[View C++ source code](./solution.cpp)
+
 ## Source
 
 Platform: [CodeHedgehog](https://code.hits.university/)

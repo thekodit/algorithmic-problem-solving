@@ -19,7 +19,21 @@ Each problem contains:
 
 Solutions are organized by algorithmic topic rather than by platform.
 
-The catalog will be updated as new solutions are added.
+| Category | Problems |
+|---|---:|
+| [Search](#search) | 2 |
+| **Total** | **2** |
+
+### Search
+
+| Problem | Algorithm | Time per query | Auxiliary space |
+|---|---|---|---|
+| [Binary Search — Element Search](./search/binary-search/) | Binary Search | O(log n) | O(1) |
+| [Interactive Search in a Rotated Sorted Array](./search/interactive-rotated-array-search/) | Modified Binary Search | O(log n) | O(1) |
+
+The listed query complexities exclude one-time preprocessing.
+
+The catalog is updated as new solutions are added.
 
 ## Platforms
 
