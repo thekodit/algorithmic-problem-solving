@@ -1,0 +1,16 @@
+
+# macOS system files
+.DS_Store
+
+# C++ build artifacts
+*.o
+*.obj
+*.out
+*.exe
+*.dSYM/
+a.out
+build/
+
+# IDE settings
+.vscode/
+.idea/
