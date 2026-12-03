@@ -21,8 +21,8 @@ Solutions are organized by algorithmic topic rather than by platform.
 
 | Category | Problems |
 |---|---:|
-| [Search](#search) | 2 |
-| **Total** | **2** |
+| [Search](#search) | 3 |
+| **Total** | **3** |
 
 ### Search
 
