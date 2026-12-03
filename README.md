@@ -30,6 +30,7 @@ Solutions are organized by algorithmic topic rather than by platform.
 |---|---|---|---|
 | [Binary Search — Element Search](./search/binary-search/) | Binary Search | O(log n) | O(1) |
 | [Interactive Search in a Rotated Sorted Array](./search/interactive-rotated-array-search/) | Modified Binary Search | O(log n) | O(1) |
+| [Fermat's Optimal Path](./search/fermats-optimal-path/) | Ternary Search | O(log(1/ε)) | O(1) |
 
 The listed query complexities exclude one-time preprocessing.
 
