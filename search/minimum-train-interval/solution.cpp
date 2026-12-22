@@ -41,7 +41,6 @@ int main() {
         double boundaryTime = 0;
         for(int segmentIndex = 0; segmentIndex < segmentCount; segmentIndex++) {
             if(boundaryTime >= delay) {
-                // cout << dist(schedule, boundaryTime) << " (" << boundaryTime << ")"  << " : " << dist(schedule, boundaryTime - delay) << " (" << boundaryTime - delay << ")" << " M: " << delay << '\n';
                 if(dist(schedule, boundaryTime) - dist(schedule, boundaryTime - delay) < minGap) {
                     isSafe = false;
                     break;
@@ -54,7 +53,6 @@ int main() {
                 }
             }
 
-            // cout << boundaryTime << " ";
             boundaryTime += schedule[segmentIndex][0];
             if(boundaryTime == tripDuration) {
                 if(dist(schedule, boundaryTime) - dist(schedule, boundaryTime - delay) < minGap) {
@@ -64,14 +62,12 @@ int main() {
             }
         }
 
-        
         if(isSafe == true) {
             upperBound = delay;
             bestDelay = delay;
         } else {
             lowerBound = delay;
         }
-        
     }
     
     cout << fixed << setprecision(6) << bestDelay ;
