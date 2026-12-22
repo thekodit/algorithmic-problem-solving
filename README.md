@@ -21,16 +21,17 @@ Solutions are organized by algorithmic topic rather than by platform.
 
 | Category | Problems |
 |---|---:|
-| [Search](#search) | 4 |
-| **Total** | **4** |
+| [Search](#search) | 5 |
+| **Total** | **5** |
 
 ### Search
 
-| Problem | Algorithm | Time per query | Auxiliary space |
+| Problem | Algorithm | Time | Auxiliary space |
 |---|---|---|---|
-| [Binary Search — Element Search](./search/binary-search/) | Binary Search | O(log n) | O(1) |
-| [First Occurrence of a Word](./search/first-word-occurrence/) | Binary Search | O(L log(n + 1)) | O(1) |
-| [Interactive Search in a Rotated Sorted Array](./search/interactive-rotated-array-search/) | Modified Binary Search | O(log n) | O(1) |
+| [Binary Search — Element Search](./search/binary-search/) | Binary Search | O(log n) per query | O(1) |
+| [First Occurrence of a Word](./search/first-word-occurrence/) | Binary Search | O(L log(n + 1)) per query | O(1) |
+| [Minimum Train Departure Interval](./search/minimum-train-interval/) | Binary Search on the Answer | O(N²) | O(N) |
+| [Interactive Search in a Rotated Sorted Array](./search/interactive-rotated-array-search/) | Modified Binary Search | O(log n) per query | O(1) |
 | [Fermat's Optimal Path](./search/fermats-optimal-path/) | Ternary Search | O(log(1/ε)) | O(1) |
 
 The listed query complexities exclude one-time preprocessing. For word searches, `L` is the query length in bytes. Auxiliary space excludes the input words and the current query.
