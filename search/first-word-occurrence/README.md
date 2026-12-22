@@ -13,6 +13,7 @@ For each of `m` queries, find the 1-based position of the **first occurrence** o
 | Array size | 1 ≤ n ≤ 100,000 |
 | Number of queries | 1 ≤ m ≤ 100,000 |
 | Time limit | 1,000 ms |
+| Memory limit | 250,000 KB |
 
 ## Input Format
 
