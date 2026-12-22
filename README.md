@@ -22,7 +22,8 @@ Solutions are organized by algorithmic topic rather than by platform.
 | Category | Problems |
 |---|---:|
 | [Search](#search) | 5 |
-| **Total** | **5** |
+| [Sorting](#sorting) | 1 |
+| **Total** | **6** |
 
 ### Search
 
@@ -35,6 +36,12 @@ Solutions are organized by algorithmic topic rather than by platform.
 | [Fermat's Optimal Path](./search/fermats-optimal-path/) | Ternary Search | O(log(1/ε)) | O(1) |
 
 The listed query complexities exclude one-time preprocessing. For word searches, `L` is the query length in bytes. Auxiliary space excludes the input words and the current query.
+
+### Sorting
+
+| Problem | Algorithm | Time | Auxiliary space |
+|---|---|---|---|
+| [Merge Sort](./sorting/merge-sort/) | Merge Sort | O(n log n) | O(n) |
 
 The catalog is updated as new solutions are added.
 
