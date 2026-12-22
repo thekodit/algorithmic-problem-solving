@@ -2,37 +2,37 @@
 #include <vector>
 using namespace std;
 
-vector<int> merge(const vector<int>& firstHalf, const vector<int>& lastHalf) {
-    vector<int> sssorted(firstHalf.size() + lastHalf.size());
+vector<int> merge(const vector<int>& left, const vector<int>& right) {
+    vector<int> merged(left.size() + right.size());
 
-    int firstHalfIndex = 0;
-    int lastHalfIndex = 0;
+    int leftIndex = 0;
+    int rightIndex = 0;
     int resultIndex = 0;
 
-    while(firstHalfIndex < firstHalf.size() && lastHalfIndex < lastHalf.size()) {
-        if(firstHalf[firstHalfIndex] < lastHalf[lastHalfIndex]) {
-            sssorted[resultIndex] = firstHalf[firstHalfIndex];
-            firstHalfIndex++;
+    while(leftIndex < left.size() && rightIndex < right.size()) {
+        if(left[leftIndex] < right[rightIndex]) {
+            merged[resultIndex] = left[leftIndex];
+            leftIndex++;
         } else {
-            sssorted[resultIndex] = lastHalf[lastHalfIndex];
-            lastHalfIndex++;
+            merged[resultIndex] = right[rightIndex];
+            rightIndex++;
         }
         resultIndex++;
     }
 
-    while(firstHalfIndex < firstHalf.size()) {
-        sssorted[resultIndex] = firstHalf[firstHalfIndex];
+    while(leftIndex < left.size()) {
+        merged[resultIndex] = left[leftIndex];
         resultIndex++;
-        firstHalfIndex++;
+        leftIndex++;
     }
 
-    while(lastHalfIndex < lastHalf.size()) {
-        sssorted[resultIndex] = lastHalf[lastHalfIndex];
+    while(rightIndex < right.size()) {
+        merged[resultIndex] = right[rightIndex];
         resultIndex++;
-        lastHalfIndex++;
+        rightIndex++;
     }
     
-    return sssorted;
+    return merged;
 }
 
 vector<int> mergeSort(const vector<int>& arr) {
@@ -58,15 +58,15 @@ int main() {
     int n;
     cin >> n;
     
-    vector<int> userInput(n);
+    vector<int> numbers(n);
     for(int i = 0; i < n; i++) {
-        int t;
-        cin >> t;
-        userInput[i] = t;
+        int number;
+        cin >> number;
+        numbers[i] = number;
     }
 
-    vector<int> ans = mergeSort(userInput);
-    for(int i:ans) {
+    vector<int> sortedNumbers = mergeSort(numbers);
+    for(int i:sortedNumbers) {
         cout << i << " ";
     }
 

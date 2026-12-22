@@ -37,6 +37,8 @@ Print the sorted integers on one line, separated by spaces.
 
 ## Solution Approach
 
+`main` reads each `number` into the vector `numbers`, calls `mergeSort(numbers)`, and prints the values in `sortedNumbers`.
+
 `mergeSort` returns an array of length zero or one unchanged because it is already sorted. For a longer array, the function sets `mid = arr.size() / 2` and copies the first `mid` elements into `left` and the rest into `right`. Both halves are smaller than the original array, so the recursive calls eventually reach the base case.
 
 In the example, `mid` is 3. The two recursive calls sort the halves before the final merge.
@@ -46,9 +48,9 @@ In the example, `mid` is 3. The two recursive calls sort the halves before the f
 | `left` | `9 7 -1` | `-1 7 9` |
 | `right` | `3 0 -5 1` | `-5 0 1 3` |
 
-In `merge`, `firstHalfIndex` and `lastHalfIndex` point to the first unused element in each sorted half. The smallest remaining value must be one of these two elements. The function writes it to `sssorted[resultIndex]` and advances both the chosen index and `resultIndex`. On a tie, it takes the value from the right half first.
+In `merge`, `leftIndex` and `rightIndex` point to the first unused element in each sorted half. The smallest remaining value must be one of these two elements. The function writes it to `merged[resultIndex]` and advances both the chosen index and `resultIndex`. On a tie, it takes the value from the right half first.
 
-The first comparison selects `-5` from the right half. The left index stays in place, so the next comparison is between `-1` and `0`. After taking `-1`, the function takes `0`, `1`, and `3` from the right half. That leaves only `7` and `9` on the left.
+The first comparison selects `-5` from the right half. `leftIndex` stays in place, so the next comparison is between `-1` and `0`. After taking `-1`, the function takes `0`, `1`, and `3` from the right half. That leaves only `7` and `9` on the left.
 
 Each step extends the sorted result by one element. Once a half is empty, the remaining elements of the other half are already in order and can be copied directly. This uses every element exactly once, so merging two sorted halves produces a sorted copy of the entire array.
 
