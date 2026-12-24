@@ -22,8 +22,8 @@ Solutions are organized by algorithmic topic rather than by platform.
 | Category | Problems |
 |---|---:|
 | [Search](#search) | 5 |
-| [Sorting](#sorting) | 1 |
-| **Total** | **6** |
+| [Sorting](#sorting) | 2 |
+| **Total** | **7** |
 
 ### Search
 
@@ -41,6 +41,7 @@ The listed query complexities exclude one-time preprocessing. For word searches,
 
 | Problem | Algorithm | Time | Auxiliary space |
 |---|---|---|---|
+| [Heap Sort](./sorting/heap-sort/) | Heap Sort | O(n log n) | O(log n) |
 | [Merge Sort](./sorting/merge-sort/) | Merge Sort | O(n log n) | O(n) |
 
 The catalog is updated as new solutions are added.
