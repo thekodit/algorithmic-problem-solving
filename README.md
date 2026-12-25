@@ -22,8 +22,8 @@ Solutions are organized by algorithmic topic rather than by platform.
 | Category | Problems |
 |---|---:|
 | [Search](#search) | 5 |
-| [Sorting](#sorting) | 2 |
-| **Total** | **7** |
+| [Sorting](#sorting) | 3 |
+| **Total** | **8** |
 
 ### Search
 
@@ -43,6 +43,7 @@ The listed query complexities exclude one-time preprocessing. For word searches,
 |---|---|---|---|
 | [Heap Sort](./sorting/heap-sort/) | Heap Sort | O(n log n) | O(log n) |
 | [Merge Sort](./sorting/merge-sort/) | Merge Sort | O(n log n) | O(n) |
+| [Quick Sort](./sorting/quick-sort/) | Quick Sort (Three-Way Partitioning) | O(n log n) average, O(n²) worst | O(log n) average, O(n) worst |
 
 The catalog is updated as new solutions are added.
 
